@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="ja">
 <head>
+<script>(function(){var d="dm";try{var f=new URLSearchParams(location.search).get("from");if(f==="line")d="line";}catch(e){}/*FORCE*/document.documentElement.setAttribute("data-door",d);})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Inner Clarity 無料セッション｜Clarity Shift Lab</title>
@@ -342,6 +343,11 @@ body{background:#f5f5f2}
   .flow li{padding:22px 22px 20px 74px}
   .flow li::before{top:20px}
 }
+.btn-sub a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.btn-sub.alt{margin-top:6px}
+#dmtoast{position:fixed;left:12px;right:12px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:60;max-width:420px;margin:0 auto;background:rgba(51,73,92,.96);color:#fff;border-radius:14px;padding:13px 16px;font-size:12.5px;line-height:1.8;text-align:center;letter-spacing:.04em;display:none}
+html[data-door="line"] .dm-only{display:none!important}
+html:not([data-door="line"]) .line-only{display:none!important}
 </style>
 </head>
 <body>
@@ -377,7 +383,7 @@ body{background:#f5f5f2}
       <li><a href="#profile" data-close><span class="j">プロフィール</span><span class="e">Profile</span></a></li>
       <li><a href="#entry" data-close><span class="j">募集について</span><span class="e">Entry</span></a></li>
     </ol>
-    <a class="btn-line to-line" href="#entry" data-close><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.48 3 2 6.63 2 11.1c0 4 3.55 7.36 8.35 8 .33.07.77.22.88.5.1.25.07.65.03.9l-.14.86c-.04.25-.2 1 .88.54 1.07-.45 5.78-3.4 7.88-5.83C21.33 14.5 22 12.88 22 11.1 22 6.63 17.52 3 12 3Zm-3.7 10.6H6.33a.53.53 0 0 1-.53-.53V9.13a.53.53 0 1 1 1.06 0v3.4H8.3a.53.53 0 1 1 0 1.07Zm2.03-.53a.53.53 0 1 1-1.06 0V9.13a.53.53 0 1 1 1.06 0v3.94Zm4.75 0a.53.53 0 0 1-.96.31l-2-2.73v2.42a.53.53 0 1 1-1.06 0V9.13a.53.53 0 0 1 .96-.31l2 2.73V9.13a.53.53 0 1 1 1.06 0v3.94Zm3.2-2.5a.53.53 0 1 1 0 1.07h-1.44v.9h1.44a.53.53 0 1 1 0 1.06h-1.97a.53.53 0 0 1-.53-.53V9.13c0-.29.24-.53.53-.53h1.97a.53.53 0 1 1 0 1.06h-1.44v.91h1.44Z"/></svg><span>無料セッションに申し込む</span><svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+    <a class="btn-line to-line" href="#entry" data-close><svg class="dm-only" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M21 3 3 10l7 3.5L13.5 21 21 3ZM21 3 10 13.5"/></svg><svg class="line-only" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.48 3 2 6.63 2 11.1c0 4 3.55 7.36 8.35 8 .33.07.77.22.88.5.1.25.07.65.03.9l-.14.86c-.04.25-.2 1 .88.54 1.07-.45 5.78-3.4 7.88-5.83C21.33 14.5 22 12.88 22 11.1 22 6.63 17.52 3 12 3Zm-3.7 10.6H6.33a.53.53 0 0 1-.53-.53V9.13a.53.53 0 1 1 1.06 0v3.4H8.3a.53.53 0 1 1 0 1.07Zm2.03-.53a.53.53 0 1 1-1.06 0V9.13a.53.53 0 1 1 1.06 0v3.94Zm4.75 0a.53.53 0 0 1-.96.31l-2-2.73v2.42a.53.53 0 1 1-1.06 0V9.13a.53.53 0 0 1 .96-.31l2 2.73V9.13a.53.53 0 1 1 1.06 0v3.94Zm3.2-2.5a.53.53 0 1 1 0 1.07h-1.44v.9h1.44a.53.53 0 1 1 0 1.06h-1.97a.53.53 0 0 1-.53-.53V9.13c0-.29.24-.53.53-.53h1.97a.53.53 0 1 1 0 1.06h-1.44v.91h1.44Z"/></svg><span>無料セッションに申し込む</span><svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
   </div>
 </div>
 
@@ -390,8 +396,8 @@ body{background:#f5f5f2}
     <h1><span class="en">Inner Clarity</span><span class="ja">無料セッション</span></h1>
     <p class="lead"><span class="jw">頑張っているのに、|なんかしんどい。</span><br><span class="jw">その感覚の正体、|一緒に見てみませんか。</span></p>
     <div class="chips"><span>参加費 無料</span><span>オンライン（Zoom）</span><span>1対1</span></div>
-    <a class="btn-line to-line" href="#entry"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.48 3 2 6.63 2 11.1c0 4 3.55 7.36 8.35 8 .33.07.77.22.88.5.1.25.07.65.03.9l-.14.86c-.04.25-.2 1 .88.54 1.07-.45 5.78-3.4 7.88-5.83C21.33 14.5 22 12.88 22 11.1 22 6.63 17.52 3 12 3Zm-3.7 10.6H6.33a.53.53 0 0 1-.53-.53V9.13a.53.53 0 1 1 1.06 0v3.4H8.3a.53.53 0 1 1 0 1.07Zm2.03-.53a.53.53 0 1 1-1.06 0V9.13a.53.53 0 1 1 1.06 0v3.94Zm4.75 0a.53.53 0 0 1-.96.31l-2-2.73v2.42a.53.53 0 1 1-1.06 0V9.13a.53.53 0 0 1 .96-.31l2 2.73V9.13a.53.53 0 1 1 1.06 0v3.94Zm3.2-2.5a.53.53 0 1 1 0 1.07h-1.44v.9h1.44a.53.53 0 1 1 0 1.06h-1.97a.53.53 0 0 1-.53-.53V9.13c0-.29.24-.53.53-.53h1.97a.53.53 0 1 1 0 1.06h-1.44v.91h1.44Z"/></svg><span>無料セッションに申し込む</span><svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
-    <span class="btn-sub">ボタンを押すと、公式LINEが開きます</span>
+    <a class="btn-line to-line" href="#entry"><svg class="dm-only" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M21 3 3 10l7 3.5L13.5 21 21 3ZM21 3 10 13.5"/></svg><svg class="line-only" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.48 3 2 6.63 2 11.1c0 4 3.55 7.36 8.35 8 .33.07.77.22.88.5.1.25.07.65.03.9l-.14.86c-.04.25-.2 1 .88.54 1.07-.45 5.78-3.4 7.88-5.83C21.33 14.5 22 12.88 22 11.1 22 6.63 17.52 3 12 3Zm-3.7 10.6H6.33a.53.53 0 0 1-.53-.53V9.13a.53.53 0 1 1 1.06 0v3.4H8.3a.53.53 0 1 1 0 1.07Zm2.03-.53a.53.53 0 1 1-1.06 0V9.13a.53.53 0 1 1 1.06 0v3.94Zm4.75 0a.53.53 0 0 1-.96.31l-2-2.73v2.42a.53.53 0 1 1-1.06 0V9.13a.53.53 0 0 1 .96-.31l2 2.73V9.13a.53.53 0 1 1 1.06 0v3.94Zm3.2-2.5a.53.53 0 1 1 0 1.07h-1.44v.9h1.44a.53.53 0 1 1 0 1.06h-1.97a.53.53 0 0 1-.53-.53V9.13c0-.29.24-.53.53-.53h1.97a.53.53 0 1 1 0 1.06h-1.44v.91h1.44Z"/></svg><span>無料セッションに申し込む</span><svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+    <span class="btn-sub dm-only"><span class="jw">ボタンを押すと、|送る文章がコピーされて、</span><br><span class="jw">インスタのDMが開きます</span></span><span class="btn-sub line-only">ボタンを押すと、公式LINEが開きます</span>
   </div>
   <span class="scroll" aria-hidden="true">SCROLL</span>
 </section>
@@ -464,7 +470,7 @@ body{background:#f5f5f2}
     <div class="sh center fade"><p class="en">Benefit</p><h2><span class="jw">Inner Clarity&nbsp;|無料セッションで|得られること</span></h2></div>
     <div class="bens">
       <div class="ben fade"><p class="no">01</p><h3 class="jw">同じところで止まる|“理由”がわかる</h3><p>何が起きて、それをどう受け取ったのかを分けて見ていくので、何に引っかかってたのかが、自分の言葉でわかります。</p></div>
-      <div class="ben fade"><p class="no">02</p><h3 class="jw">自分の“見方のクセ”が|わかる</h3><p>よく出る見方のクセを5つに分けて、自分がどれに近いかを一緒に見ていきます。わかると、モヤっとした時に「あ、今これが出てるな」と気づけるようになります。</p></div>
+      <div class="ben fade"><p class="no">02</p><h3 class="jw">自分の“見方のクセ”が|わかる</h3><p>よく出る見方のクセを6つに分けて、自分がどれに近いかを一緒に見ていきます。わかると、モヤっとした時に「あ、今これが出てるな」と気づけるようになります。</p></div>
       <div class="ben fade"><p class="no">03</p><h3 class="jw">これからの“進め方”が|わかる</h3><p>一人で進めるのか、誰かと進めるのか。今の毎日に合う進め方を、いい所も気をつけたい所も含めてお伝えします。</p></div>
       <div class="ben fade"><p class="no">04</p><h3><span class="jw">“外側から内側へ”を|体感できる</span></h3><p>考え方が変わると、同じ出来事でも受け取り方が変わってくる。その感覚を、実際にセッションで体感することができます。</p></div>
     </div>
@@ -510,8 +516,8 @@ body{background:#f5f5f2}
   <div class="ct">
     <div class="sh center fade"><p class="en">Flow</p><h2>お申し込みの流れ</h2></div>
     <ol class="flow">
-      <li class="fade"><h3>お申し込み</h3><p>このページのボタンを押すと、メッセージが入った状態で公式LINEが開きます。そのまま送信してください。</p></li>
-      <li class="fade"><h3>日程の調整</h3><p>LINEのトークで、ご都合のよい日時を一緒に決めます。</p></li>
+      <li class="fade"><h3>お申し込み</h3><p class="dm-only">このページのボタンを押すと、送る文章がコピーされて、インスタグラムのDMが開きます。貼り付けて、そのまま送信してください。</p><p class="line-only">このページのボタンを押すと、メッセージが入った状態で公式LINEが開きます。そのまま送信してください。</p></li>
+      <li class="fade"><h3>日程の調整</h3><p class="dm-only">DMで、予約ページをお送りします。そこから、ご都合のよい日時を選んでください。</p><p class="line-only">LINEのトークで、ご都合のよい日時を一緒に決めます。</p></li>
       <li class="fade"><h3>事前アンケート</h3><p>セッションの前日までに、簡単なアンケートにお答えください。</p></li>
       <li class="fade"><h3>セッション当日</h3><p>決まった日時に、Zoomでお話しします。</p></li>
       <li class="fade opt"><h3>ご希望の方のみ</h3><p>セッションの最後に、ご希望の方にだけ「ロードマップセッション」をご案内します。受けるかどうかは、その場で自由に決めていただけます。</p></li>
@@ -555,11 +561,11 @@ body{background:#f5f5f2}
         <p><span class="jw">少しでも気になったら、</span><br><span class="jw">下のボタンから|お気軽にどうぞ。</span></p>
       </div>
       <div class="ttl"><b>Inner Clarity</b><b class="t-ja">無料セッション</b><span>モヤモヤの正体と、ほどき方がわかる時間</span></div>
-      <a class="btn-line to-line" href="#entry"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.48 3 2 6.63 2 11.1c0 4 3.55 7.36 8.35 8 .33.07.77.22.88.5.1.25.07.65.03.9l-.14.86c-.04.25-.2 1 .88.54 1.07-.45 5.78-3.4 7.88-5.83C21.33 14.5 22 12.88 22 11.1 22 6.63 17.52 3 12 3Zm-3.7 10.6H6.33a.53.53 0 0 1-.53-.53V9.13a.53.53 0 1 1 1.06 0v3.4H8.3a.53.53 0 1 1 0 1.07Zm2.03-.53a.53.53 0 1 1-1.06 0V9.13a.53.53 0 1 1 1.06 0v3.94Zm4.75 0a.53.53 0 0 1-.96.31l-2-2.73v2.42a.53.53 0 1 1-1.06 0V9.13a.53.53 0 0 1 .96-.31l2 2.73V9.13a.53.53 0 1 1 1.06 0v3.94Zm3.2-2.5a.53.53 0 1 1 0 1.07h-1.44v.9h1.44a.53.53 0 1 1 0 1.06h-1.97a.53.53 0 0 1-.53-.53V9.13c0-.29.24-.53.53-.53h1.97a.53.53 0 1 1 0 1.06h-1.44v.91h1.44Z"/></svg><span>無料セッションに申し込む</span><svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
-      <span class="btn-sub">ボタンを押すと、公式LINEが開きます。<br><span class="jw">入っているメッセージを、|そのまま送信してください。</span></span>
+      <a class="btn-line to-line" href="#entry"><svg class="dm-only" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M21 3 3 10l7 3.5L13.5 21 21 3ZM21 3 10 13.5"/></svg><svg class="line-only" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.48 3 2 6.63 2 11.1c0 4 3.55 7.36 8.35 8 .33.07.77.22.88.5.1.25.07.65.03.9l-.14.86c-.04.25-.2 1 .88.54 1.07-.45 5.78-3.4 7.88-5.83C21.33 14.5 22 12.88 22 11.1 22 6.63 17.52 3 12 3Zm-3.7 10.6H6.33a.53.53 0 0 1-.53-.53V9.13a.53.53 0 1 1 1.06 0v3.4H8.3a.53.53 0 1 1 0 1.07Zm2.03-.53a.53.53 0 1 1-1.06 0V9.13a.53.53 0 1 1 1.06 0v3.94Zm4.75 0a.53.53 0 0 1-.96.31l-2-2.73v2.42a.53.53 0 1 1-1.06 0V9.13a.53.53 0 0 1 .96-.31l2 2.73V9.13a.53.53 0 1 1 1.06 0v3.94Zm3.2-2.5a.53.53 0 1 1 0 1.07h-1.44v.9h1.44a.53.53 0 1 1 0 1.06h-1.97a.53.53 0 0 1-.53-.53V9.13c0-.29.24-.53.53-.53h1.97a.53.53 0 1 1 0 1.06h-1.44v.91h1.44Z"/></svg><span>無料セッションに申し込む</span><svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+      <span class="btn-sub dm-only"><span class="jw">ボタンを押すと、|「無料セッションを希望します🕊️」が</span><br><span class="jw">コピーされるので、|そのままDMで</span><br><span class="jw">ペースト（貼り付け）して、|送信してください。</span></span><span class="btn-sub line-only">ボタンを押すと、公式LINEが開きます。<br><span class="jw">入っているメッセージを、|そのまま送信してください。</span></span>
       <div class="notes">
         <p>※無料セッションの最後に、ご希望の方にだけ、有料のコース『Inner Clarity Coaching』についてお話しする「ロードマップセッション」をご案内します。ご希望がなければ、そのままで大丈夫です。</p>
-        <p class="small">セッションはZoom（Zoom Communications, Inc.・米国）で行います。お話しいただいた内容は、セッションのためにだけ使います。当方から、健康に関するご質問はしません。個人情報の取り扱いは、<a href="https://clarity-shift-lab.github.io/privacy/" target="_blank" rel="noopener">プライバシーポリシー</a>をご確認ください。</p>
+        <p class="small"><span class="dm-only">お申し込みのやり取りは、Instagram（Meta Platforms, Inc.・米国）のダイレクトメッセージで行います。</span>セッションはZoom（Zoom Communications, Inc.・米国）で行います。お話しいただいた内容は、セッションのためにだけ使います。当方から、健康に関するご質問はしません。個人情報の取り扱いは、<a href="https://clarity-shift-lab.github.io/privacy/" target="_blank" rel="noopener">プライバシーポリシー</a>をご確認ください。</p>
       </div>
     </div>
   </div>
@@ -578,7 +584,7 @@ body{background:#f5f5f2}
       <p><span class="jw">あなたのペースで、|あなたらしい歩幅で。</span><br><span class="jw">まずは一緒に、|その一歩を|見つけていきましょう。</span></p>
     </div>
     <p class="sign">Inner Clarity Coach<b>たか</b></p>
-    <a class="btn-line to-line" href="#entry"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.48 3 2 6.63 2 11.1c0 4 3.55 7.36 8.35 8 .33.07.77.22.88.5.1.25.07.65.03.9l-.14.86c-.04.25-.2 1 .88.54 1.07-.45 5.78-3.4 7.88-5.83C21.33 14.5 22 12.88 22 11.1 22 6.63 17.52 3 12 3Zm-3.7 10.6H6.33a.53.53 0 0 1-.53-.53V9.13a.53.53 0 1 1 1.06 0v3.4H8.3a.53.53 0 1 1 0 1.07Zm2.03-.53a.53.53 0 1 1-1.06 0V9.13a.53.53 0 1 1 1.06 0v3.94Zm4.75 0a.53.53 0 0 1-.96.31l-2-2.73v2.42a.53.53 0 1 1-1.06 0V9.13a.53.53 0 0 1 .96-.31l2 2.73V9.13a.53.53 0 1 1 1.06 0v3.94Zm3.2-2.5a.53.53 0 1 1 0 1.07h-1.44v.9h1.44a.53.53 0 1 1 0 1.06h-1.97a.53.53 0 0 1-.53-.53V9.13c0-.29.24-.53.53-.53h1.97a.53.53 0 1 1 0 1.06h-1.44v.91h1.44Z"/></svg><span>無料セッションに申し込む</span><svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+    <a class="btn-line to-line" href="#entry"><svg class="dm-only" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M21 3 3 10l7 3.5L13.5 21 21 3ZM21 3 10 13.5"/></svg><svg class="line-only" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.48 3 2 6.63 2 11.1c0 4 3.55 7.36 8.35 8 .33.07.77.22.88.5.1.25.07.65.03.9l-.14.86c-.04.25-.2 1 .88.54 1.07-.45 5.78-3.4 7.88-5.83C21.33 14.5 22 12.88 22 11.1 22 6.63 17.52 3 12 3Zm-3.7 10.6H6.33a.53.53 0 0 1-.53-.53V9.13a.53.53 0 1 1 1.06 0v3.4H8.3a.53.53 0 1 1 0 1.07Zm2.03-.53a.53.53 0 1 1-1.06 0V9.13a.53.53 0 1 1 1.06 0v3.94Zm4.75 0a.53.53 0 0 1-.96.31l-2-2.73v2.42a.53.53 0 1 1-1.06 0V9.13a.53.53 0 0 1 .96-.31l2 2.73V9.13a.53.53 0 1 1 1.06 0v3.94Zm3.2-2.5a.53.53 0 1 1 0 1.07h-1.44v.9h1.44a.53.53 0 1 1 0 1.06h-1.97a.53.53 0 0 1-.53-.53V9.13c0-.29.24-.53.53-.53h1.97a.53.53 0 1 1 0 1.06h-1.44v.91h1.44Z"/></svg><span>無料セッションに申し込む</span><svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
   </div>
 </section>
 
@@ -598,20 +604,53 @@ body{background:#f5f5f2}
   </div>
 </footer>
 
-<div class="float" id="float"><a class="btn-line to-line" href="#entry"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.48 3 2 6.63 2 11.1c0 4 3.55 7.36 8.35 8 .33.07.77.22.88.5.1.25.07.65.03.9l-.14.86c-.04.25-.2 1 .88.54 1.07-.45 5.78-3.4 7.88-5.83C21.33 14.5 22 12.88 22 11.1 22 6.63 17.52 3 12 3Zm-3.7 10.6H6.33a.53.53 0 0 1-.53-.53V9.13a.53.53 0 1 1 1.06 0v3.4H8.3a.53.53 0 1 1 0 1.07Zm2.03-.53a.53.53 0 1 1-1.06 0V9.13a.53.53 0 1 1 1.06 0v3.94Zm4.75 0a.53.53 0 0 1-.96.31l-2-2.73v2.42a.53.53 0 1 1-1.06 0V9.13a.53.53 0 0 1 .96-.31l2 2.73V9.13a.53.53 0 1 1 1.06 0v3.94Zm3.2-2.5a.53.53 0 1 1 0 1.07h-1.44v.9h1.44a.53.53 0 1 1 0 1.06h-1.97a.53.53 0 0 1-.53-.53V9.13c0-.29.24-.53.53-.53h1.97a.53.53 0 1 1 0 1.06h-1.44v.91h1.44Z"/></svg><span>無料セッションに申し込む</span><svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></div>
+<div class="float" id="float"><a class="btn-line to-line" href="#entry"><svg class="dm-only" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M21 3 3 10l7 3.5L13.5 21 21 3ZM21 3 10 13.5"/></svg><svg class="line-only" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.48 3 2 6.63 2 11.1c0 4 3.55 7.36 8.35 8 .33.07.77.22.88.5.1.25.07.65.03.9l-.14.86c-.04.25-.2 1 .88.54 1.07-.45 5.78-3.4 7.88-5.83C21.33 14.5 22 12.88 22 11.1 22 6.63 17.52 3 12 3Zm-3.7 10.6H6.33a.53.53 0 0 1-.53-.53V9.13a.53.53 0 1 1 1.06 0v3.4H8.3a.53.53 0 1 1 0 1.07Zm2.03-.53a.53.53 0 1 1-1.06 0V9.13a.53.53 0 1 1 1.06 0v3.94Zm4.75 0a.53.53 0 0 1-.96.31l-2-2.73v2.42a.53.53 0 1 1-1.06 0V9.13a.53.53 0 0 1 .96-.31l2 2.73V9.13a.53.53 0 1 1 1.06 0v3.94Zm3.2-2.5a.53.53 0 1 1 0 1.07h-1.44v.9h1.44a.53.53 0 1 1 0 1.06h-1.97a.53.53 0 0 1-.53-.53V9.13c0-.29.24-.53.53-.53h1.97a.53.53 0 1 1 0 1.06h-1.44v.91h1.44Z"/></svg><span>無料セッションに申し込む</span><svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></div>
+
+<div id="dmtoast" role="status"></div>
 
 <script>
 (function(){
-  /* 公式LINEのベーシックID（@から始まるID）をここに入れます */
-  var LINE_ID="@585sfqhv";
-  var LINE_TEXT="無料セッションを希望します🕊️";
-  /* どこから来た人か分かるように、ブログ（?from=ameblo）から来た人はメッセージを変える */
+  /* インスタグラムのDM（ig.me）。押すと送る文章をコピーして、DMを開く */
+  var IG_URL="https://ig.me/m/________.taka";
+  var DM_TEXT="無料セッションを希望します🕊️";
+  /* どこから来た人か分かるように、ブログ（?from=ameblo）から来た人は文章を変える */
   var FROM_TEXT={ameblo:"無料セッションを希望します🕊️（アメブロ）"};
-  try{var from=new URLSearchParams(location.search).get("from");if(from&&FROM_TEXT[from])LINE_TEXT=FROM_TEXT[from];}catch(e){}
-
-  var url="https://line.me/R/oaMessage/"+encodeURIComponent(LINE_ID)+"/?"+encodeURIComponent(LINE_TEXT);
+  try{var from=new URLSearchParams(location.search).get("from");if(from&&FROM_TEXT[from])DM_TEXT=FROM_TEXT[from];}catch(e){}
+  var toast=document.getElementById("dmtoast");
+  var tt;function showToast(t){if(!toast)return;toast.textContent=t;toast.style.display="block";clearTimeout(tt);tt=setTimeout(function(){toast.style.display="none"},9000);}
+  function copyText(t){
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      return navigator.clipboard.writeText(t).then(function(){return true},function(){return legacy(t)});
+    }
+    return Promise.resolve(legacy(t));
+  }
+  function legacy(t){
+    try{var ta=document.createElement("textarea");ta.value=t;ta.setAttribute("readonly","");ta.style.cssText="position:fixed;top:0;left:0;opacity:0";document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,t.length);var ok=document.execCommand("copy");document.body.removeChild(ta);return ok}catch(e){return false}
+  }
+  /* 公式LINE（LINEの中から来た人用。?from=line） */
+  var LINE_ID="@585sfqhv";
+  var LINE_URL="https://line.me/R/oaMessage/"+encodeURIComponent(LINE_ID)+"/?"+encodeURIComponent("無料セッションを希望します🕊️");
+  var isLine=document.documentElement.getAttribute("data-door")==="line";
+  var failed=false;
   document.querySelectorAll(".to-line").forEach(function(a){
-    if(LINE_ID.charAt(0)==="@"){a.href=url;a.target="_blank";a.rel="noopener"}
+    if(isLine){a.href=LINE_URL;a.target="_blank";a.rel="noopener";return;}
+    a.href=IG_URL;a.target="_blank";a.rel="noopener";
+    a.addEventListener("click",function(ev){
+      if(failed)return;
+      ev.preventDefault();
+      var lb=a.querySelector("span");var old=lb?lb.textContent:"";
+      copyText(DM_TEXT).then(function(ok){
+        if(ok){
+          if(lb)lb.textContent="コピーしました。DMを開きます";
+          showToast("「"+DM_TEXT+"」をコピーしました。DMで貼り付けて、送信してください。");
+          setTimeout(function(){window.open(IG_URL,"_blank","noopener");if(lb)lb.textContent=old;},900);
+        }else{
+          failed=true;
+          if(lb)lb.textContent="DMを開く";
+          showToast("コピーできませんでした。もう一度ボタンを押してDMを開き、「"+DM_TEXT+"」と入力して送信してください。");
+        }
+      });
+    });
   });
 
   /* 改行：|で区切ったまとまりの途中では折り返さない */
