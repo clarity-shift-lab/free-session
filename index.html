@@ -3,6 +3,26 @@
 <head>
 <script>(function(){var d="dm";try{var f=new URLSearchParams(location.search).get("from");if(f==="line")d="line";else if(f==="ameblo")d="both";}catch(e){}/*FORCE*/document.documentElement.setAttribute("data-door",d);})();</script>
 <meta charset="utf-8">
+<!-- アクセス解析（Googleアナリティクス）。広告用の収集はしない。?check=1 で一度開いた端末は数えない -->
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+(function(){
+  var ID="G-86KSM09T4C",off=false;
+  try{if(new URLSearchParams(location.search).get("check")==="1")localStorage.setItem("noCount","1");off=localStorage.getItem("noCount")==="1";}catch(e){}
+  if(off){window["ga-disable-"+ID]=true;return;}
+  gtag("set","allow_ad_personalization_signals",false);
+  gtag("js",new Date());
+  gtag("config",ID,{allow_google_signals:false,allow_ad_personalization_signals:false});
+  var t=document.createElement("script");t.async=true;t.src="https://www.googletagmanager.com/gtag/js?id="+ID;document.head.appendChild(t);
+  /* 申し込みボタン：DMとLINEのどちらを押したかを数える */
+  document.addEventListener("click",function(ev){
+    var a=ev.target&&ev.target.closest?ev.target.closest("a.go-dm,a.go-line,a.to-line"):null;if(!a)return;
+    var door=document.documentElement.getAttribute("data-door"),c=a.classList;
+    if(c.contains("to-line")&&door==="both"){gtag("event","to_entry");return;}
+    gtag("event","apply_click",{method:(c.contains("go-line")||door==="line")?"line":"dm"});
+  },true);
+})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Inner Clarity 無料セッション｜Clarity Shift Lab</title>
 <meta name="description" content="頑張っているのに、なんかしんどい。その感覚の正体を一緒に見ていく、Inner Clarity Coach たかの無料セッションです。オンライン（Zoom）で行います。">
