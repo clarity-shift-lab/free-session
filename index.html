@@ -356,6 +356,18 @@ html[data-door="both"] .choose{display:block}
 .choose .opt+.opt{margin-top:20px}
 .choose .btn-line{max-width:400px}
 .choose .btn-sub{margin-top:8px}
+/* アメブロ（?from=ameblo）から来た人にだけ出す文章＝.ab、出さない文章＝.noab */
+html:not([data-door="both"]) .ab{display:none!important}
+html[data-door="both"] .noab{display:none!important}
+@media(min-width:900px){.checks.ab li:last-child{grid-column:auto;justify-self:stretch;width:auto;max-width:none;margin:0}}
+.faq{max-width:680px;margin:0 auto}
+.faq .qa{background:var(--paper);border-radius:4px;padding:24px 22px 22px}
+.faq .qa+.qa{margin-top:16px}
+.faq h3{display:flex;gap:12px;font-family:var(--mincho);font-weight:500;font-size:17px;line-height:1.7;color:var(--ink);letter-spacing:.05em}
+.faq h3::before{content:"Q";flex:none;font-family:var(--en);font-style:italic;font-size:20px;line-height:1.45;color:var(--blue)}
+.faq .a{margin-top:12px;text-align:left}
+.faq .a+.a{margin-top:10px}
+.faq .a.top{color:var(--navy);font-weight:500}
 html[data-door="line"] .dm-only{display:none!important}
 html:not([data-door="line"]) .line-only{display:none!important}
 </style>
@@ -391,6 +403,7 @@ html:not([data-door="line"]) .line-only{display:none!important}
       <li><a href="#voice" data-close><span class="j">お客さまの声</span><span class="e">Voice</span></a></li>
       <li><a href="#flow" data-close><span class="j">お申し込みの流れ</span><span class="e">Flow</span></a></li>
       <li><a href="#profile" data-close><span class="j">プロフィール</span><span class="e">Profile</span></a></li>
+      <li class="ab"><a href="#faq" data-close><span class="j">よくある質問</span><span class="e">Q&amp;A</span></a></li>
       <li><a href="#entry" data-close><span class="j">募集について</span><span class="e">Entry</span></a></li>
     </ol>
     <a class="btn-line to-line" href="#entry" data-close><svg class="dm-only" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M21 3 3 10l7 3.5L13.5 21 21 3ZM21 3 10 13.5"/></svg><svg class="line-only" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.48 3 2 6.63 2 11.1c0 4 3.55 7.36 8.35 8 .33.07.77.22.88.5.1.25.07.65.03.9l-.14.86c-.04.25-.2 1 .88.54 1.07-.45 5.78-3.4 7.88-5.83C21.33 14.5 22 12.88 22 11.1 22 6.63 17.52 3 12 3Zm-3.7 10.6H6.33a.53.53 0 0 1-.53-.53V9.13a.53.53 0 1 1 1.06 0v3.4H8.3a.53.53 0 1 1 0 1.07Zm2.03-.53a.53.53 0 1 1-1.06 0V9.13a.53.53 0 1 1 1.06 0v3.94Zm4.75 0a.53.53 0 0 1-.96.31l-2-2.73v2.42a.53.53 0 1 1-1.06 0V9.13a.53.53 0 0 1 .96-.31l2 2.73V9.13a.53.53 0 1 1 1.06 0v3.94Zm3.2-2.5a.53.53 0 1 1 0 1.07h-1.44v.9h1.44a.53.53 0 1 1 0 1.06h-1.97a.53.53 0 0 1-.53-.53V9.13c0-.29.24-.53.53-.53h1.97a.53.53 0 1 1 0 1.06h-1.44v.91h1.44Z"/></svg><span>無料セッションに申し込む</span><svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
@@ -404,8 +417,9 @@ html:not([data-door="line"]) .line-only{display:none!important}
   <div class="hero-in">
     <p class="sub jw">〜 モヤモヤの正体と、|ほどき方がわかる時間 〜</p>
     <h1><span class="en">Inner Clarity</span><span class="ja">無料セッション</span></h1>
-    <p class="lead"><span class="jw">頑張っているのに、|なんかしんどい。</span><br><span class="jw">その感覚の正体、|一緒に見てみませんか。</span></p>
-    <div class="chips"><span>参加費 無料</span><span>オンライン（Zoom）</span><span>1対1</span></div>
+    <p class="lead ab"><span class="jw">周りに気をつかいすぎて、|毎日ぐったりしてる。</span><br><span class="jw">その理由を、60分で|一緒に見てみませんか。</span></p>
+    <p class="lead noab"><span class="jw">頑張っているのに、|なんかしんどい。</span><br><span class="jw">その感覚の正体、|一緒に見てみませんか。</span></p>
+    <div class="chips"><span>参加費 無料</span><span class="ab">60分</span><span>オンライン（Zoom）</span><span>1対1</span></div>
     <a class="btn-line to-line" href="#entry"><svg class="dm-only" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M21 3 3 10l7 3.5L13.5 21 21 3ZM21 3 10 13.5"/></svg><svg class="line-only" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.48 3 2 6.63 2 11.1c0 4 3.55 7.36 8.35 8 .33.07.77.22.88.5.1.25.07.65.03.9l-.14.86c-.04.25-.2 1 .88.54 1.07-.45 5.78-3.4 7.88-5.83C21.33 14.5 22 12.88 22 11.1 22 6.63 17.52 3 12 3Zm-3.7 10.6H6.33a.53.53 0 0 1-.53-.53V9.13a.53.53 0 1 1 1.06 0v3.4H8.3a.53.53 0 1 1 0 1.07Zm2.03-.53a.53.53 0 1 1-1.06 0V9.13a.53.53 0 1 1 1.06 0v3.94Zm4.75 0a.53.53 0 0 1-.96.31l-2-2.73v2.42a.53.53 0 1 1-1.06 0V9.13a.53.53 0 0 1 .96-.31l2 2.73V9.13a.53.53 0 1 1 1.06 0v3.94Zm3.2-2.5a.53.53 0 1 1 0 1.07h-1.44v.9h1.44a.53.53 0 1 1 0 1.06h-1.97a.53.53 0 0 1-.53-.53V9.13c0-.29.24-.53.53-.53h1.97a.53.53 0 1 1 0 1.06h-1.44v.91h1.44Z"/></svg><span>無料セッションに申し込む</span><svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
     <span class="btn-sub dm-only"><span class="jw">ボタンを押すと、|送る文章がコピーされて、</span><br><span class="jw">インスタのDMが開きます</span></span><span class="btn-sub line-only">ボタンを押すと、公式LINEが開きます</span><span class="btn-sub both-only">ボタンを押すと、お申し込みの方法を選べます</span>
   </div>
@@ -417,7 +431,7 @@ html:not([data-door="line"]) .line-only{display:none!important}
   <div class="ct fade">
     <p class="q jw">比べてしまう。|休めない。|なんか満たされない。</p>
     <p><span class="jw">それって、|あなたの頑張りが|足りないんじゃなくて、</span><br><span class="em">「外側を見すぎてるだけ」</span><br><span class="jw">かもしれません。</span></p>
-    <p><span class="jw">内側に意識を戻す。</span><br><span class="jw">たったそれだけで、|毎日の感じ方は|変わります。</span></p>
+    <p><span class="jw">内側に意識を戻す。</span><br><span class="jw">それだけでも、|毎日の感じ方が|変わってくることがあります。</span></p>
   </div>
 </section>
 
@@ -425,7 +439,13 @@ html:not([data-door="line"]) .line-only{display:none!important}
 <section class="sec" id="concern">
   <div class="ct">
     <div class="sh center fade"><p class="en">Concern</p><h2 class="jw">こんな感覚、|ありませんか？</h2></div>
-    <ul class="checks fade">
+    <ul class="checks fade ab">
+      <li>頼まれると断れず、自分の仕事が後回しになる</li>
+      <li>誘いを断ったあと、ずっと罪悪感が残る</li>
+      <li>LINEの返事ひとつで、一日中考え込んでしまう</li>
+      <li>上司や同僚の顔色を見て、言いたいことを飲み込んでる</li>
+    </ul>
+    <ul class="checks fade noab">
       <li>他人と比べて落ち込む回数が多い</li>
       <li>頑張ってるのに充実感がない</li>
       <li>休むと罪悪感を感じる</li>
@@ -446,7 +466,7 @@ html:not([data-door="line"]) .line-only{display:none!important}
       <figure class="msg-ph fade"><img src="https://taka-mindset.my.canva.site/inner-clarity-free-trial-session/_assets/media/a08224f9b44986bafe0274edc29cfa3f.jpg" alt="Inner Clarity Coach たか" loading="lazy" width="1797" height="2400"><figcaption>Inner Clarity Coach</figcaption></figure>
       <div class="msg-tx fade">
         <h3 class="jw">Inner Clarity Coachの|たかです。</h3>
-        <p>私は小学校からずっと野球をしていました。ただ、いつも試合で結果を出すことができず、その度に「メンタルが弱い」と言われ続けて、それが悔しくて人の何十倍も練習に取り組みました。</p>
+        <p><span class="ab">僕</span><span class="noab">私</span>は小学校からずっと野球をしていました。ただ、いつも試合で結果を出すことができず、その度に「メンタルが弱い」と言われ続けて、それが悔しくて人の何十倍も練習に取り組みました。</p>
         <p>でも練習試合では結果が出るのに、相変わらず、公式戦になると別人のように力を出せない日々。悔しくて、でも心のどこかで「自分はこんなもんじゃない」と思っていました。</p>
         <p>そんな時、怪我で練習ができなくなって、初めて気づいたんです。自分は、ずっと外側ばかり見てきたんだなと。技術、練習量、他人の評価。肝心な内側の部分である自分の気持ちや、考え方には、一度も目を向けていませんでした。</p>
       </div>
@@ -458,14 +478,14 @@ html:not([data-door="line"]) .line-only{display:none!important}
         <h3><small>Thought</small>変わったのは、内側</h3>
         <p>そこから、バットの振り方などの技術面ではなく、考え方・呼吸法・自分の感覚といった「自分の内側」に向き合ってみることにしました。</p>
         <p>そうすると、不思議と公式戦でも練習と同じ自分が出せるようになって、公式戦でのホームランや、大観衆の中でのヒーローインタビュー、ベストナインで表彰されたりと、最後は“本番に強い選手”とまで呼ばれるようになれました。そこまで変化できたいちばんの理由は、技術面ではなく、内側の部分が変わったことでした。</p>
-        <p>引退後は講師業として約700名に伴走しましたが、そこでも結果が出ない人ほど、外側ばかり見ている。内側に意識を戻すだけで、人は静かに、でも確実に変わるなと日々思うようになりました。</p>
+        <p>引退後は講師業として約700名に伴走しましたが、そこでも結果が出ない人ほど、外側ばかり見ている。内側に意識を戻すだけで、人は静かに、少しずつ変わっていくんだなと日々思うようになりました。</p>
       </div>
     </div>
 
     <div class="first fade">
       <h3>まずは、気づくこと</h3>
       <p>なのでこれは、野球の世界だけの話じゃありません。頑張っているのに、なかなか結果が出ない。もっとやらなきゃと焦ってしまう。そんな時こそ、一度立ち止まって、自分の内側を見てみてほしいんです。</p>
-      <p>無意識に人と比べてしまう自分も、なかなか休めない自分も、モヤモヤがずっと続く自分も。そのほとんどは、外側を見すぎているだけ。意識を、少しだけ内側に戻してみる。まずは、その感覚に気づく。たったそれだけで、毎日の感じ方は変わっていきます。</p>
+      <p>無意識に人と比べてしまう自分も、なかなか休めない自分も、モヤモヤがずっと続く自分も。そのほとんどは、外側を見すぎているだけ。意識を、少しだけ内側に戻してみる。まずは、その感覚に気づく。それだけでも、毎日の感じ方が変わってくることがあります。</p>
       <p>その最初の一歩を、一緒に見つけていけたらと思っています。あなたのペースで、少しずつ。ここから一緒に、見ていきましょう。</p>
       <p class="sign">Inner Clarity Coach<b>たか</b></p>
     </div>
@@ -479,10 +499,10 @@ html:not([data-door="line"]) .line-only{display:none!important}
   <div class="ct">
     <div class="sh center fade"><p class="en">Benefit</p><h2><span class="jw">Inner Clarity&nbsp;|無料セッションで|得られること</span></h2></div>
     <div class="bens">
-      <div class="ben fade"><p class="no">01</p><h3 class="jw">同じところで止まる|“理由”がわかる</h3><p>何が起きて、それをどう受け取ったのかを分けて見ていくので、何に引っかかってたのかが、自分の言葉でわかります。</p></div>
+      <div class="ben fade"><p class="no">01</p><h3 class="jw ab">毎回同じ悩みで|悩んでしまう“理由”が|わかる</h3><h3 class="jw noab">同じところで止まる|“理由”がわかる</h3><p>何が起きて、それをどう受け取ったのかを分けて見ていくので、何に引っかかってたのかが、自分の言葉でわかります。</p></div>
       <div class="ben fade"><p class="no">02</p><h3 class="jw">自分の“見方のクセ”が|わかる</h3><p>よく出る見方のクセを6つに分けて、自分がどれに近いかを一緒に見ていきます。わかると、モヤっとした時に「あ、今これが出てるな」と気づけるようになります。</p></div>
       <div class="ben fade"><p class="no">03</p><h3 class="jw">これからの“進め方”が|わかる</h3><p>一人で進めるのか、誰かと進めるのか。今の毎日に合う進め方を、いい所も気をつけたい所も含めてお伝えします。</p></div>
-      <div class="ben fade"><p class="no">04</p><h3><span class="jw">“外側から内側へ”を|体感できる</span></h3><p>考え方が変わると、同じ出来事でも受け取り方が変わってくる。その感覚を、実際にセッションで体感することができます。</p></div>
+      <div class="ben fade"><p class="no">04</p><h3 class="ab"><span class="jw">モヤっとした時に試せる|“やり方”がわかる</span></h3><p class="ab">同じ出来事に、ほかの見方を1つ足してみるやり方や、返事をする前に「自分はどうしたい？」と先に聞くやり方など、次の日から自分で試せるものを持って帰れます。一人でぐるぐる考え込む時間を、少しずつ短くしていけたらと思ってます。</p><h3 class="noab"><span class="jw">“外側から内側へ”を|体感できる</span></h3><p class="noab">考え方が変わると、同じ出来事でも受け取り方が変わってくる。その感覚を、実際にセッションで体感することができます。</p></div>
     </div>
   </div>
 </section>
@@ -490,7 +510,7 @@ html:not([data-door="line"]) .line-only{display:none!important}
 <!-- voice -->
 <section class="sec" id="voice">
   <div class="ct">
-    <div class="sh center fade"><p class="en">Client Voice</p><h2>お客さまの声</h2></div>
+    <div class="sh center fade"><p class="en">Client Voice</p><h2><span class="jw">これまでに受けてくださった|方の声</span></h2></div>
     <div class="voices">
       <article class="voice fade">
         <p class="q" aria-hidden="true">“</p>
@@ -560,6 +580,27 @@ html:not([data-door="line"]) .line-only{display:none!important}
   </div>
 </section>
 
+<!-- faq：アメブロから来た人にだけ出す -->
+<section class="sec white ab" id="faq">
+  <div class="ct">
+    <div class="sh center fade"><p class="en">Q&amp;A</p><h2>よくある質問</h2></div>
+    <div class="faq">
+      <div class="qa fade"><h3>顔は出さないとダメですか？</h3>
+        <p class="a top">出さなくても大丈夫です。</p>
+        <p class="a">お顔を見ながら話せると、表情からも気持ちが伝わってくるので、できれば出してもらえるとうれしいです。でも、そこが気になって申し込みをやめてしまうのは、すごくもったいないなと思うので、カメラをオフにしたままでもOKです！</p></div>
+      <div class="qa fade"><h3>本名じゃなくてもいいですか？</h3>
+        <p class="a top">はい、ニックネームでも大丈夫です。</p>
+        <p class="a">呼んでほしいお名前を教えてもらえたら、当日はそのお名前でお呼びしますね。</p></div>
+      <div class="qa fade"><h3>何を話せばいいか分かりません。</h3>
+        <p class="a top">話すことを決めてこなくても大丈夫です。</p>
+        <p class="a">最初は僕から質問していくので、思い浮かんだことをそのまま話してもらえたらOKです。「こんな小さなことで」と思うようなモヤモヤでも、話しながら、何に引っかかってたのかを一緒に言葉にしていきます。</p></div>
+      <div class="qa fade"><h3>夜や土日でも受けられますか？</h3>
+        <p class="a top">はい、夜や土日も受けられます。</p>
+        <p class="a">お申し込みのあとに日程を決めるので、その時に、ご都合のよい時間を選んでもらえたら大丈夫です。</p></div>
+    </div>
+  </div>
+</section>
+
 <!-- entry -->
 <section class="entry" id="entry">
   <div class="ct">
@@ -594,7 +635,7 @@ html:not([data-door="line"]) .line-only{display:none!important}
     <h2>あなたが主人公</h2>
     <div class="body">
       <p><span class="jw">これまで、</span><br><span class="jw">「毎日他人と比べて辛い」</span><br><span class="jw">「自分には価値がない気がする」</span><br><span class="jw">そんな悩みを抱えた方が、</span><br><span class="jw">少しずつ変わっていく姿を|見てきました。</span></p>
-      <p><span class="jw">「周りを気にせず|動けるようになった」</span><br><span class="jw">「私は私でいいと、|やっと思えた」</span><br><span class="jw">そんな声をいただくたび、</span><br><span class="jw">人は“内側が整うだけで”</span><br><span class="jw">こんなに心が軽くなるんだと|実感します。</span></p>
+      <p><span class="jw">「自分を客観的に|見れるようになりました」</span><br><span class="jw">「短所が強みになって|自信に変わりました」</span><br><span class="jw">そんな声をいただくたび、</span><br><span class="jw">人は“内側が整うだけで”</span><br><span class="jw">こんなに心が軽くなるんだと|実感します。</span></p>
       <p><span class="jw">誰かと比べるのではなくて、</span><br><span class="jw">自分の感覚を取り戻して、</span><br><span class="jw">静かに前へ進んでいける人を|増やしたい。</span><br><span class="jw">その想いで、|日々発信しています。</span></p>
       <p><span class="jw">「今のままじゃ、|なんだかしんどい」</span><br><span class="jw">「本当はもっと|心地よく生きたい」</span><br><span class="jw">もし少しでも|そう感じているなら、</span><br><span class="jw">一人で抱え込まなくて|大丈夫。</span></p>
       <p><span class="jw">あなたのペースで、|あなたらしい歩幅で。</span><br><span class="jw">まずは一緒に、|その一歩を|見つけていきましょう。</span></p>
@@ -692,7 +733,7 @@ html:not([data-door="line"]) .line-only{display:none!important}
 
   /* 途中で切りたくない言葉をひとかたまりにする */
   function keepWords(){
-    var words=["寄り添ってくれて","いつの間にか","全国大会・","ご希望の方にだけ","そんな時こそ、","そんな中でも、","講師業として","“本番に強い選手”とまで","話し方や聴き方を","『Inner Clarity Coaching』","受けるかどうかは、","こんなもんじゃない","「本当はどうしたいか」に","「自分の内側」に","落ち込む、の繰り返し","「ロードマップセッション」を","感覚といった","米国）で行います。","気をつけたい所も","引っかかってたのかが、","自分の言葉で","どれに近いかを"];
+    var words=["寄り添ってくれて","いつの間にか","全国大会・","ご希望の方にだけ","そんな時こそ、","そんな中でも、","講師業として","“本番に強い選手”とまで","話し方や聴き方を","『Inner Clarity Coaching』","受けるかどうかは、","こんなもんじゃない","「本当はどうしたいか」に","「自分の内側」に","落ち込む、の繰り返し","「ロードマップセッション」を","感覚といった","米国）で行います。","気をつけたい所も","引っかかってたのかが、","自分の言葉で","どれに近いかを","言いたいことを","一緒に言葉に","申し込みを","次の日から","「自分はどうしたい"];
     document.querySelectorAll("main p, main li, main dd").forEach(function(el){
       if(el.querySelector(".jw"))return;
       var h=el.innerHTML;
