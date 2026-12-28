@@ -534,11 +534,11 @@ window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);
   <p class="koe"><span class="ty">比べてしまう。</span><span class="ty">休めない。</span><span class="ty">なんか満たされない。</span></p>
   <div class="ct ans">
     <p class="fade k">それって、<wbr>あなたの頑張りが<br>足りないんじゃなくて、</p>
-    <p class="fade k sg">周りの目や、<wbr>相手の機嫌。<br>そういう<span class="mk">「外側」</span>を<wbr>気にしすぎて、<br>自分の気持ちが、<wbr>ずっと<br>後回しになってきたから<wbr>かもしれません。</p>
+    <p class="fade k sg">周りの目や、<wbr>相手の機嫌。<br><span class="nb">そういう<span class="mk">「外側」</span>を</span><wbr>気にしすぎて、<br>自分の気持ちが、<wbr>ずっと<br>後回しになってきたから<wbr>かもしれません。</p>
   </div>
   <svg class="nagi" id="nagi" aria-hidden="true"><path d=""/></svg>
   <div class="ct ans">
-    <p class="fade k">外側に向いてる意識を、<br><span class="mk">「自分はどうしたい？」</span>っていう<br>自分の内側に、<wbr>少しずつ戻していく。</p>
+    <p class="fade k">外側に向いてる意識を、<br><span class="nb"><span class="mk">「自分はどうしたい？」</span>っていう</span><br>自分の内側に、<wbr>少しずつ戻していく。</p>
     <p class="fade k sg">そうすると、<br class="sp">自分の気持ちが<wbr>見えてきて、<br>毎日の感じ方も<wbr>変わってくることがあります。</p>
   </div>
 </section>
@@ -756,7 +756,7 @@ html:not(.js) .pool{position:relative}
   <div class="ct">
     <div class="end">
       <p class="k fade">起きたこと（事実）は、<wbr>最初からずっと同じ。<br>変わるのは、<wbr>受け取り方（解釈）だけです。</p>
-      <p class="k fade">ほかの見方を<wbr>足していくと、<br class="sp">「どっちもありえるな」⁠って<wbr>思えて、<br>心の波が、<wbr>少しずつ<wbr>おさまってきます。</p>
+      <p class="k fade">ほかの見方を<wbr>足していくと、<br class="sp">「どっちもありえるな」って<wbr>思えて、<br>心の波が、<wbr>少しずつ<wbr>おさまってきます。</p>
       <p class="k fade">そうして気持ちが<wbr>落ち着いてくると、<br>「じゃあ、自分はどうしたい？」を<br class="sp"><wbr>考えられるようになって、<br>自分の気持ちが、<wbr>ちゃんと見えてくるんです。</p>
       <p class="k fade"><b>一緒に目指したいのは、<br>モヤモヤしない人じゃなくて、<br>モヤモヤしても、<wbr>早く<br class="sp">「自分はどうしたい？」に<wbr>戻れる人。</b></p>
       <p class="k fade">無料セッションでは、<wbr>あなたが実際に<wbr>モヤっとした場面で、<br>こんなふうに、<wbr>ほかの見方を<wbr>一緒に足していきます。</p>
@@ -1213,7 +1213,7 @@ html:not(.js) .pool{position:relative}
       <p class="fade k">これまで、<br>「毎日他人と比べて辛い」<br>「自分には価値がない気がする」<br>そんな悩みを抱えた方が、<br>少しずつ<wbr>変わっていく姿を<wbr>見てきました。</p>
       <p class="fade k">一人で考えてると、<wbr>頭の中で<wbr>ぐるぐるしやすいけど、<br>話してみると、<wbr>自分でも<wbr>気づいてなかった気持ちが、<br>ちゃんと言葉に<wbr>なっていくんです。</p>
       <p class="fade k">「今のままじゃ、<wbr>なんだかしんどい」<br>「本当はもっと<wbr>心地よく生きたい」<br>もし少しでも<wbr>そう感じてるなら、<br>その気持ちを、<wbr>一度聞かせてください。</p>
-      <p class="fade k">誰かと比べる毎日から、<br>「自分はどうしたい？」で<wbr>決められる毎日へ。<br>そうやって<wbr>変わっていける人が、<br>少しでも増えたら<wbr>うれしいです。</p>
+      <p class="fade k">誰かと比べる毎日から、<br><span class="ib">「自分は<wbr>どうしたい？」で</span><wbr><span class="ib">決められる<wbr>毎日へ。</span><br>そうやって<wbr>変わっていける人が、<br>少しでも増えたら<wbr>うれしいです。</p>
       <p class="fade k">まずは、<wbr>その一歩を、<br>あなたのペースで、<wbr>一緒に<wbr>見つけていきましょう。</p>
     </div>
     <p class="sign fade">Inner Clarity Coach<b>たか</b></p>
@@ -1631,6 +1631,8 @@ html:not(.js) .pool{position:relative}
           if(best[i]+k<best[j]){best[j]=best[i]+k;from[j]=i}}}
       var o=[];for(j=N;j>0;j=from[j])o.unshift(c.slice(from[j],j).join(""));return o;
     }
+    /* 言葉の切れ目に、折ってもいい印を入れる。「」」「。」の前、「「」のうしろ、「」」と「を・で・って」の間には入れない */
+    function words(t){var o=[],s="";ps.parse(t).forEach(function(x){if(s&&(NG0.indexOf(x[0])>=0||NG1.indexOf(s.slice(-1))>=0||(/[」』”）]$/.test(s)&&/^(って|[をにでとがはものな])/.test(x))))s+=x;else{if(s)o.push(s);s=x}});if(s)o.push(s);return o.map(function(x){return x.replace(/&/g,"&amp;").replace(/</g,"&lt;")}).join("<wbr>")}
     var list=[];
     document.querySelectorAll("main p:not(.k),main dd").forEach(function(e){
       if(e.closest(".letter,.hero,.sh,.six,.pool,.koe,.core,.who,.sign")||e.lang==="en"||e.classList.contains("name"))return;
@@ -1641,15 +1643,25 @@ html:not(.js) .pool{position:relative}
     });
     /* リンクや出し分けが混ざる注意書きは、言葉のまとまりだけ守る */
     document.querySelectorAll(".notes p").forEach(function(e){if(!e.querySelector(".ty2")&&!e.querySelector("wbr"))ps.applyToElement(e)});
-    function run(force){list.forEach(function(a){var W=a[3].clientWidth;if(!W||(!force&&W===a[2]))return;a[2]=W;var L=set(a[1],W,getComputedStyle(a[0]));a[0].innerHTML=L.map(function(x){return x.replace(/&/g,"&amp;").replace(/</g,"&lt;")}).join("<br>")})}
+    function put(a,W){a[0].innerHTML=set(a[1],W,getComputedStyle(a[0])).map(function(x){return '<span class="ib">'+words(x)+"</span>"}).join("<br>")}
+    /* 文字を大きくして見てる時など、決めた1行がその画面に入りきらずに2行になってたら、少しせまい幅で組み直す */
+    function over(a){var h=(parseFloat(getComputedStyle(a[0]).lineHeight)||30)*1.5;return [].some.call(a[0].children,function(x){return x.offsetHeight>h})}
+    function run(force){var ch=[],k,W;list.forEach(function(a){W=a[3].clientWidth;if(!W||(!force&&W===a[2]))return;a[2]=W;put(a,W);ch.push(a)});for(k=0;k<7;k++){ch=ch.filter(over);if(!ch.length)break;ch.forEach(function(a){put(a,k?a[2]*Math.pow(.92,k):a[2]-8)})}}
     run(true);if(document.fonts&&document.fonts.load)Promise.all([document.fonts.load('400 15px "CSL Gothic"',"あ1"),document.fonts.load('500 16px "CSL Mincho"',"あ1")]).then(function(){run(true)},function(){});
     var tm=0;addEventListener("resize",function(){clearTimeout(tm);tm=setTimeout(function(){run(false)},120)});
     document.querySelectorAll(".faq details").forEach(function(d){d.addEventListener("toggle",function(){run(false)})});
-    /* 「　」のすぐあとの「を・に・って」などが、行の頭に落ちないようにする（手で切れ目を入れた文） */
-    document.querySelectorAll("main .k,main .notes p").forEach(function(el){
-      var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),n,q=false;
-      while(n=w.nextNode()){var v=n.nodeValue;if(!v.trim())continue;if(q&&/^(って|[をにでとがはもの])/.test(v))v="\u2060"+v;v=v.replace(/([」』”）])(?=って|[をにでとがはもの])/g,"$1\u2060");q=/[」』”）]$/.test(v);if(v!==n.nodeValue)n.nodeValue=v}
+    /* 手で切れ目を入れた文：切れ目と切れ目の間を1つのかたまりにして、「　」の終わりの「」」や「。」だけが、次の行に落ちないようにする。
+       文字を大きくして見てる画面で、かたまりが入りきらない時だけ、その中の言葉の切れ目で折る */
+    function texts(el){var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),n,o=[];while(n=w.nextNode())if(n.nodeValue.trim())o.push(n);return o}
+    document.querySelectorAll("main .k").forEach(function(el){
+      if(/flex|grid/.test(getComputedStyle(el).display))return;
+      texts(el).forEach(function(n){if(n.parentNode.closest(".ib,.nb,.mk"))return;var x=document.createElement("span");x.className="ib";x.innerHTML=words(n.nodeValue.trim());n.parentNode.replaceChild(x,n)});
     });
+    /* 注意書きの「米国）の」なども、はなれないようにする */
+    document.querySelectorAll("main .notes p").forEach(function(el){texts(el).forEach(function(n){if(n.parentNode.closest(".ib,.nb"))return;var v=n.nodeValue.split(/([^\s「『“（・]{0,2}[」』”）](?:って|[をにでとがはもの]))/);if(v.length<2)return;var f=document.createDocumentFragment();v.forEach(function(t,i){if(!t)return;if(i%2){var x=document.createElement("span");x.className="nb";x.textContent=t;f.appendChild(x)}else f.appendChild(document.createTextNode(t))});n.parentNode.replaceChild(f,n)})});
+    /* 折らない印を付けた所が、画面からはみ出してしまう時は、折れるように戻す */
+    function loose(){document.querySelectorAll("main .nb,main .mk").forEach(function(x){x.style.whiteSpace="";var r=x.getBoundingClientRect();if(r.width&&(r.right>innerWidth-2||r.left<2))x.style.whiteSpace="normal"})}
+    loose();addEventListener("resize",function(){clearTimeout(loose.t);loose.t=setTimeout(loose,160)});
   })});
 })();
 </script>
