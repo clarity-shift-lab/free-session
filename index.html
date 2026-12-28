@@ -1213,7 +1213,7 @@ html:not(.js) .pool{position:relative}
       <p class="fade k">これまで、<br>「毎日他人と比べて辛い」<br>「自分には価値がない気がする」<br>そんな悩みを抱えた方が、<br>少しずつ<wbr>変わっていく姿を<wbr>見てきました。</p>
       <p class="fade k">一人で考えてると、<wbr>頭の中で<wbr>ぐるぐるしやすいけど、<br>話してみると、<wbr>自分でも<wbr>気づいてなかった気持ちが、<br>ちゃんと言葉に<wbr>なっていくんです。</p>
       <p class="fade k">「今のままじゃ、<wbr>なんだかしんどい」<br>「本当はもっと<wbr>心地よく生きたい」<br>もし少しでも<wbr>そう感じてるなら、<br>その気持ちを、<wbr>一度聞かせてください。</p>
-      <p class="fade k">誰かと比べる毎日から、<br><span class="ib">「自分は<wbr>どうしたい？」で</span><wbr><span class="ib">決められる<wbr>毎日へ。</span><br>そうやって<wbr>変わっていける人が、<br>少しでも増えたら<wbr>うれしいです。</p>
+      <p class="fade k">誰かと比べる毎日から、<br><span class="ib">「自分はどうしたい？」で</span><wbr><span class="ib">決められる毎日へ。</span><br>そうやって<wbr>変わっていける人が、<br>少しでも増えたら<wbr>うれしいです。</p>
       <p class="fade k">まずは、<wbr>その一歩を、<br>あなたのペースで、<wbr>一緒に<wbr>見つけていきましょう。</p>
     </div>
     <p class="sign fade">Inner Clarity Coach<b>たか</b></p>
@@ -1633,8 +1633,14 @@ html:not(.js) .pool{position:relative}
           if(best[i]+k<best[j]){best[j]=best[i]+k;from[j]=i}}}
       var o=[];for(j=N;j>0;j=from[j])o.unshift(c.slice(from[j],j).join(""));return o;
     }
-    /* 言葉の切れ目に、折ってもいい印を入れる。「」」「。」の前、「「」のうしろ、「」」と「を・で・って」の間には入れない */
-    function words(t){var o=[],s="";ps.parse(t).forEach(function(x){if(s&&(NG0.indexOf(x[0])>=0||NG1.indexOf(s.slice(-1))>=0||(/[」』”）]$/.test(s)&&/^(って|[をにでとがはものな])/.test(x))))s+=x;else{if(s)o.push(s);s=x}});if(s)o.push(s);return o.map(function(x){return x.replace(/&/g,"&amp;").replace(/</g,"&lt;")}).join("<wbr>")}
+    function esc(x){return x.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+    /* 言葉の切れ目に、折ってもいい印を入れる。「」」「。」の前、「「」のうしろ、「」」と「を・で・って」の間には入れない。
+       （読み上げで言葉が細かく切れないように、画面に入りきらない所にだけ使う） */
+    function words(t){var o=[],s="";ps.parse(t).forEach(function(x){if(s&&(NG0.indexOf(x[0])>=0||NG1.indexOf(s.slice(-1))>=0||(/[」』”）]$/.test(s)&&/^(って|[をにでとがはものな])/.test(x))))s+=x;else{if(s)o.push(s);s=x}});if(s)o.push(s);
+      /* 1つの言葉が画面より長い時も、終わりの「た」「。」「」」だけが次の行に残らないように、最後の3文字ははなさない */
+      return o.map(function(x){var k=x.length;if(k<7)return esc(x);while(k>0&&NG0.indexOf(x[k-1])>=0)k--;k-=3;while(k>0&&NG0.indexOf(x[k])>=0)k--;return k>0?esc(x.slice(0,k))+'<span class="nb">'+esc(x.slice(k))+"</span>":esc(x)}).join("<wbr>")}
+    /* 1つのかたまりが、その画面に入りきらずに2行になってるか */
+    function two(x){return x.offsetHeight>(parseFloat(getComputedStyle(x).lineHeight)||30)*1.5}
     var list=[];
     document.querySelectorAll("main p:not(.k),main dd").forEach(function(e){
       if(e.closest(".letter,.hero,.sh,.six,.pool,.koe,.core,.who,.sign")||e.lang==="en"||e.classList.contains("name"))return;
@@ -1645,11 +1651,13 @@ html:not(.js) .pool{position:relative}
     });
     /* リンクや出し分けが混ざる注意書きは、言葉のまとまりだけ守る */
     document.querySelectorAll(".notes p").forEach(function(e){if(!e.querySelector(".ty2")&&!e.querySelector("wbr"))ps.applyToElement(e)});
-    function put(a,W){a[0].innerHTML=set(a[1],W,getComputedStyle(a[0])).map(function(x){return '<span class="ib">'+words(x)+"</span>"}).join("<br>")}
-    /* 文字を大きくして見てる時など、決めた1行がその画面に入りきらずに2行になってたら、少しせまい幅で組み直す */
-    function over(a){var h=(parseFloat(getComputedStyle(a[0]).lineHeight)||30)*1.5;return [].some.call(a[0].children,function(x){return x.offsetHeight>h})}
-    function run(force){var ch=[],k,W;list.forEach(function(a){W=a[3].clientWidth;if(!W||(!force&&W===a[2]))return;a[2]=W;put(a,W);ch.push(a)});for(k=0;k<7;k++){ch=ch.filter(over);if(!ch.length)break;ch.forEach(function(a){put(a,k?a[2]*Math.pow(.92,k):a[2]-8)})}}
-    run(true);if(document.fonts&&document.fonts.load)Promise.all([document.fonts.load('400 15px "CSL Gothic"',"あ1"),document.fonts.load('500 16px "CSL Mincho"',"あ1")]).then(function(){run(true)},function(){});
+    function put(a,W){a[0].innerHTML=set(a[1],W,getComputedStyle(a[0])).map(function(x){return '<span class="ib">'+esc(x)+"</span>"}).join("<br>")}
+    function over(a){return [].some.call(a[0].children,two)}
+    /* 文字を大きくして見てる時など、決めた1行がその画面に入りきらない時は、少しせまい幅で組み直す */
+    function run(force){var ch=[],k,W;list.forEach(function(a){W=a[3].clientWidth;if(!W||(!force&&W===a[2]))return;a[2]=W;put(a,W);ch.push(a)});
+      for(k=0;k<7;k++){ch=ch.filter(over);if(!ch.length)return;ch.forEach(function(a){put(a,k?a[2]*Math.pow(.92,k):a[2]-8)})}
+      ch.filter(over).forEach(function(a){[].forEach.call(a[0].children,function(x){if(two(x))x.innerHTML=words(x.textContent)})})}
+    run(true);if(document.fonts&&document.fonts.load)Promise.all([document.fonts.load('400 15px "CSL Gothic"',"あ1"),document.fonts.load('500 16px "CSL Mincho"',"あ1")]).then(function(){run(true);loose()},function(){});
     var tm=0;addEventListener("resize",function(){clearTimeout(tm);tm=setTimeout(function(){run(false)},120)});
     document.querySelectorAll(".faq details").forEach(function(d){d.addEventListener("toggle",function(){run(false)})});
     /* 手で切れ目を入れた文：切れ目と切れ目の間を1つのかたまりにして、「　」の終わりの「」」や「。」だけが、次の行に落ちないようにする。
@@ -1657,12 +1665,13 @@ html:not(.js) .pool{position:relative}
     function texts(el){var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),n,o=[];while(n=w.nextNode())if(n.nodeValue.trim())o.push(n);return o}
     document.querySelectorAll("main .k").forEach(function(el){
       if(/flex|grid/.test(getComputedStyle(el).display))return;
-      texts(el).forEach(function(n){if(n.parentNode.closest(".ib,.nb,.mk"))return;var x=document.createElement("span");x.className="ib";x.innerHTML=words(n.nodeValue.trim());n.parentNode.replaceChild(x,n)});
+      texts(el).forEach(function(n){if(n.parentNode.closest(".ib,.nb,.mk"))return;var x=document.createElement("span");x.className="ib";x.textContent=n.nodeValue.trim();n.parentNode.replaceChild(x,n)});
     });
     /* 注意書きの「米国）の」なども、はなれないようにする */
     document.querySelectorAll("main .notes p").forEach(function(el){texts(el).forEach(function(n){if(n.parentNode.closest(".ib,.nb"))return;var v=n.nodeValue.split(/([^\s「『“（・]{0,2}[」』”）](?:って|[をにでとがはもの]))/);if(v.length<2)return;var f=document.createDocumentFragment();v.forEach(function(t,i){if(!t)return;if(i%2){var x=document.createElement("span");x.className="nb";x.textContent=t;f.appendChild(x)}else f.appendChild(document.createTextNode(t))});n.parentNode.replaceChild(f,n)})});
     /* 折らない印を付けた所が、画面からはみ出してしまう時は、折れるように戻す */
-    function loose(){document.querySelectorAll("main .nb,main .mk").forEach(function(x){x.style.whiteSpace="";var r=x.getBoundingClientRect();if(r.width&&(r.right>innerWidth-2||r.left<2))x.style.whiteSpace="normal"})}
+    function loose(){document.querySelectorAll("main .nb,main .mk").forEach(function(x){x.style.whiteSpace="";var r=x.getBoundingClientRect();if(r.width&&(r.right>innerWidth-2||r.left<2))x.style.whiteSpace="normal"});
+      document.querySelectorAll("main .k .ib").forEach(function(x){if(!x.firstElementChild&&x.offsetHeight&&two(x))x.innerHTML=words(x.textContent)})}
     loose();addEventListener("resize",function(){clearTimeout(loose.t);loose.t=setTimeout(loose,160)});
   })});
 })();
